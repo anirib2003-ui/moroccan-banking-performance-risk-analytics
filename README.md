@@ -60,3 +60,8 @@ moroccan-banking-performance-risk-analytics/
 ![3](assets/3.png)
 ![4](assets/4.png)
 
+
+---
+
+## Live Dashboard
+[Accéder au tableau de bord interactif Streamlit](https://moroccan-banking-performance-risk-analytics-4jzzqnjqwudgvdkk9q.streamlit.app)
