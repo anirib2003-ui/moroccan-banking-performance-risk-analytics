@@ -1,0 +1,6 @@
+﻿bank_name,year,scope,currency,unit,pnb,rbe,cost_to_income_pct,cost_of_risk,rnpg,total_assets,customer_loans,customer_deposits,tier1_ratio_pct,solvency_ratio_pct,equity,ldr_pct,cost_of_risk_pct,cost_of_risk_bps,roa_pct,roe_pct,net_margin_pct
+Attijariwafa bank,2025,Consolidated,MAD,Millions,34921.4,21698.8,37.9,3664.6,10644.9,795461.3,447885.6,527233.6,11.84,13.13,,84.95,0.82,82.0,1.34,,30.48
+Bank of Africa,2025,Consolidated,MAD,Millions,20338.7,11033.2,45.8,3287.6,3813.0,438000.0,233406.0,275323.0,11.6,12.9,,84.78,1.41,141.0,0.87,,18.75
+CIH Bank,2025,Consolidated,MAD,Millions,5422.5,3094.5,42.9,1209.4,1089.4,163688.2,118137.3,99500.0,11.22,14.38,,118.73,1.02,102.0,0.67,,20.09
+Crédit du Maroc,2025,Consolidated,MAD,Millions,3568.4,1915.9,46.3,383.1,863.6,83728.1,62862.6,61228.5,,14.85,,102.67,0.61,61.0,1.03,,24.2
+CFG Bank,2025,Consolidated,MAD,Millions,1247.2,633.2,49.0,45.7,370.4,30415.6,19590.0,20710.0,10.5,19.18,2087.0,94.59,0.23,23.0,1.22,17.75,29.7
