@@ -68,6 +68,75 @@ def load_data():
         st.stop()
 
 
+def _extreme_bank_insight(df, metric, label, *, highest):
+    if "bank_name" not in df.columns or metric not in df.columns:
+        return None
+
+    values = df[["bank_name", metric]].copy()
+    values[metric] = pd.to_numeric(values[metric], errors="coerce")
+    values = values.dropna(subset=[metric])
+    if values.empty:
+        return None
+
+    target = values[metric].max() if highest else values[metric].min()
+    banks = values.loc[values[metric].eq(target), "bank_name"].astype(str).tolist()
+    return f"{label} : {', '.join(banks)} ({target:.2f} %)."
+
+
+def render_performance_insight(df_selected):
+    insight = _extreme_bank_insight(
+        df_selected, "roa_pct", "Meilleur ROA", highest=True
+    )
+    if insight:
+        st.info(f"**Insight performance :** {insight}")
+    else:
+        st.caption(
+            "Insight ROA indisponible : aucune valeur exploitable "
+            "pour les banques sélectionnées."
+        )
+
+
+def render_risk_insights(df_selected):
+    insight = _extreme_bank_insight(
+        df_selected, "cost_of_risk_pct",
+        "Coût du risque le plus bas",
+        highest=False,
+    )
+    if insight:
+        st.info(f"**Insight risque :** {insight}")
+    else:
+        st.caption(
+            "Insight CoR indisponible : aucune valeur exploitable "
+            "pour les banques sélectionnées."
+        )
+
+    if "bank_name" not in df_selected.columns or "ldr_pct" not in df_selected.columns:
+        st.caption("Alerte LDR indisponible : colonne ldr_pct absente.")
+        return
+
+    ldr = df_selected[["bank_name", "ldr_pct"]].copy()
+    ldr["ldr_pct"] = pd.to_numeric(ldr["ldr_pct"], errors="coerce")
+    ldr = ldr.dropna(subset=["ldr_pct"])
+    over_limit = ldr.loc[ldr["ldr_pct"] > 100]
+
+    if over_limit.empty:
+        if ldr.empty:
+            st.caption(
+                "Alerte LDR indisponible : aucune valeur exploitable "
+                "pour les banques sélectionnées."
+            )
+        else:
+            st.success("Aucune banque sélectionnée ne dépasse un LDR de 100 %.")
+    else:
+        details = ", ".join(
+            f"{bank} ({value:.1f} %)"
+            for bank, value in over_limit[
+                ["bank_name", "ldr_pct"]
+            ].itertuples(index=False, name=None)
+        )
+        st.warning(f"**Alerte LDR (> 100 %) :** {details}.")
+
+
 df_summary, df_risk, source_label = load_data()
 
 # Sidebar
@@ -215,10 +284,7 @@ if page == "Executive Performance":
             hide_index=True,
         )
 
-    st.info(
-        "**Executive Insight:** **Attijariwafa bank** domine en taille (PNB & Total Bilan) et en efficacité opérationnelle "
-        "(Cost-to-Income le plus bas à 37,9%). **CFG Bank** affiche une marge nette très compétitive (29,7%) malgré sa taille."
-    )
+    render_performance_insight(df_s)
 
 # ==================================
 # PAGE 2: RISK, LIQUIDITY & SOLVENCY
@@ -338,8 +404,4 @@ else:
         hide_index=True,
     )
 
-    st.info(
-        "**Risk Insight:** **CFG Bank** présente le profil le moins risqué (Coût du risque à 0,23%) et la solvabilité "
-        "la plus élevée (19,18%). **CIH Bank** (118,7%) et **Crédit du Maroc** (102,7%) affichent un LDR supérieur à 100%, "
-        "traduisant un recours plus marqué aux ressources hors dépôts."
-    )
+    render_risk_insights(df_r)
