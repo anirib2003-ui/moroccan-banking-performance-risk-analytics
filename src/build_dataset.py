@@ -1,4 +1,4 @@
-import os
+﻿import os
 import pandas as pd
 
 RAW_OUT = "data/raw/moroccan_banks_2025.csv"
@@ -102,7 +102,7 @@ def build_datasets():
 
     # حساب المؤشرات المالية (Derived KPIs) للتحليل والـ Dashboard
     df_kpi = df.copy()
-    df_kpi["loan_to_deposit_pct"] = (df_kpi["customer_loans"] / df_kpi["customer_deposits"] * 100).round(2)
+    df_kpi["ldr_pct"] = (df_kpi["customer_loans"] / df_kpi["customer_deposits"] * 100).round(2)
     df_kpi["roa_pct"] = (df_kpi["rnpg"] / df_kpi["total_assets"] * 100).round(2)
     df_kpi["cost_of_risk_bps"] = (df_kpi["cost_of_risk"] / df_kpi["customer_loans"] * 10000).round(0)
     df_kpi["net_margin_pct"] = (df_kpi["rnpg"] / df_kpi["pnb"] * 100).round(2)
@@ -111,7 +111,7 @@ def build_datasets():
 
     print(f"OK! Raw CSV saved -> {RAW_OUT}")
     print(f"OK! KPIs CSV saved -> {PROC_OUT}\n")
-    print(df_kpi[["bank_name", "pnb", "rnpg", "loan_to_deposit_pct", "roa_pct", "cost_of_risk_bps"]].to_string(index=False))
+    print(df_kpi[["bank_name", "pnb", "rnpg", "ldr_pct", "roa_pct", "cost_of_risk_bps"]].to_string(index=False))
 
 if __name__ == "__main__":
     build_datasets()
