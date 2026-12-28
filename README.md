@@ -43,3 +43,5 @@ moroccan-banking-performance-risk-analytics/
 ├── requirements.txt                       # Dépendances légères (Streamlit Cloud)
 ├── requirements-local.txt                 # Dépendances complètes (ETL / PDF / SQL Server)
 └── README.md
+## 📄 Rapport de Projet
+Consultez le rapport complet du projet ici : [RAPPORT_PROJET.md](RAPPORT_PROJET.md)
