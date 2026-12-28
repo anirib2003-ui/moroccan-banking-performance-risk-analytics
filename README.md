@@ -1,4 +1,4 @@
-# Moroccan Banking Performance & Risk Analytics (2025)
+﻿# Moroccan Banking Performance & Risk Analytics (2025)
 
 Projet portfolio **end-to-end** en **Data Analytics & Analyse Financière** portant sur la performance, la liquidité, la rentabilité et le risque de crédit de **5 grandes banques marocaines**, basé sur leurs rapports annuels consolidés IFRS 2025 (normalisés en **Millions de dirhams — MDH**).
 
@@ -51,9 +51,12 @@ moroccan-banking-performance-risk-analytics/
 ├── .gitignore
 └── README.md
 
-```n## Aperçu du Tableau de Bord
+```
+
+## Aperçu du Tableau de Bord
 
 ![1](assets/1.png)
 ![2](assets/2.png)
 ![3](assets/3.png)
 ![4](assets/4.png)
+
