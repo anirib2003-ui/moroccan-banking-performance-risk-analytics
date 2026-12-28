@@ -50,3 +50,8 @@ moroccan-banking-performance-risk-analytics/
 ├── requirements.txt                     # Dépendances Python
 ├── .gitignore
 └── README.md
+## Aper�u du Tableau de Bord
+![Executive Overview](assets/1.png)
+![Cost-to-Income](assets/2.png)
+![Risk & Liquidity](assets/3.png)
+![Risk-Return Matrix](assets/4.png)
