@@ -15,15 +15,15 @@ def run_checks():
         errors.append("Doublons détectés dans la colonne bank_name.")
 
     # 2. Valeurs strictement positives pour les agrégats clés
-    for col in ["pnb", "rnpg", "total_assets", "loans", "deposits"]:
+    for col in ["pnb", "rnpg", "total_assets", "customer_loans", "customer_deposits"]:
         if col in df.columns:
             vals = pd.to_numeric(df[col], errors="coerce")
             if vals.isna().any() or (vals <= 0).any():
                 errors.append(f"Valeurs manquantes ou <= 0 détectées dans {col}.")
 
     # 3. Réconciliation des ratios (LDR & ROA & Marge Nette)
-    if {"loans", "deposits", "ldr_pct"}.issubset(df.columns):
-        calc_ldr = (df["loans"] / df["deposits"] * 100).round(2)
+    if {"customer_loans", "customer_deposits", "ldr_pct"}.issubset(df.columns):
+        calc_ldr = (df["customer_loans"] / df["customer_deposits"] * 100).round(2)
         diff = (calc_ldr - df["ldr_pct"].round(2)).abs().max()
         if diff > 0.05:
             errors.append(f"Écart LDR détecté : {diff:.2f} pts.")
@@ -59,3 +59,4 @@ def run_checks():
 
 if __name__ == "__main__":
     run_checks()
+
