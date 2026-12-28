@@ -1,8 +1,11 @@
-import os
+﻿import os
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import pyodbc
+try:
+    import pyodbc
+except ImportError:
+    pyodbc = None
 import streamlit as st
 
 st.set_page_config(
