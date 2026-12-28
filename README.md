@@ -10,27 +10,33 @@ Comparer la solidité financière et l'efficacité opérationnelle des principau
 ---
 
 ## 🏦 Périmètre & Banques analysées
-* **Attijariwafa bank (AWB)**
-* **Bank of Africa (BOA)**
-* **CIH Bank (CIH)**
-* **Crédit du Maroc (CDM)**
-* **CFG Bank (CFG)**
+- **Attijariwafa bank (AWB)**
+- **Bank of Africa (BOA)**
+- **CIH Bank (CIH)**
+- **Crédit du Maroc (CDM)**
+- **CFG Bank (CFG)**
 
 *Note : L'ensemble des indicateurs est consolidé selon les normes IFRS et exprimé en **Millions de dirhams (MDH)**.*
 
 ---
 
 ## 🛠️ Stack Technique
-* **Langage & ETL :** Python (`pandas`, `pypdf`, `pyodbc`)
-* **Base de données :** Microsoft SQL Server Express (`.\SQLEXPRESS` — `MoroccanBankingDB`)
-* **Visualisation & App :** Streamlit & Plotly
-* **Environnement & Versioning :** VS Code, Git & GitHub
+- **Langage & ETL :** Python (`pandas`, `pypdf`, `pyodbc`)
+- **Base de données :** Microsoft SQL Server Express (`.\SQLEXPRESS` — `MoroccanBankingDB`)
+- **Visualisation & App :** Streamlit & Plotly
+- **Environnement & Versioning :** VS Code, Git & GitHub
 
 ---
 
 ## 📁 Architecture du projet
 ```text
 moroccan-banking-performance-risk-analytics/
+│
+├── assets/
+│   ├── 1.png                            # Executive Performance Overview
+│   ├── 2.png                            # Cost-to-Income & Ranking Metrics
+│   ├── 3.png                            # Risk, Liquidity & Solvency Analysis
+│   └── 4.png                            # Risk vs Return Matrix & Capital Adequacy
 │
 ├── data/
 │   └── raw/
